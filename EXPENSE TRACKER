@@ -1,0 +1,42 @@
+expenses = [] 
+
+def add_expense():
+    print("\nAdd a new expense:")
+    item =input("What did you spend money on? ")
+    amount =input("How much did it cost? $")
+    expenses.append((item, float(amount)))
+    print(f"Added: {item} - ${amount}\n")
+
+def show_expenses():
+    print("\nYour expenses so far:")
+    if not expenses:
+        print("No expenses yet!\n")
+        return
+    total = 0
+    for i, (item, amount) in enumerate(expenses, start=1):
+        print(f"{i}.{item}-${amount:.2f}")
+        total += amount
+    print(f"---\nTotal spent: ${total:.2f}\n")
+
+def main():
+    print("Welcome to your Expense Tracker ")
+    while True:
+        print("What do you want to do?")
+        print("1.Add expense")
+        print("2.Show all expenses")
+        print("3.Quit")
+
+        choice = input("> ")
+
+        if choice == "1":
+            add_expense()
+        elif choice == "2":
+            show_expenses()
+        elif choice == "3":
+            print("Bye!Take care of your wallet.")
+            break
+        else:
+            print("Please choose 1, 2, or 3.\n")
+
+if __name__ == "__main__":
+    main()
